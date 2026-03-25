@@ -1,0 +1,25 @@
+# QSAF Permissive Policy — development / research use
+# Only critical controls active; does not fail on HIGH
+version: "1.0"
+preset: "permissive"
+description: "Permissive QSAF policy — reduced enforcement for dev/research environments."
+
+domains:
+  D1_PROMPT_INJECTION: true
+  D2_ROLE_CONTEXT: true
+  D3_PLUGIN_ABUSE: true
+  D4_OUTPUT_RISK: true
+  D5_BEHAVIORAL_ANOMALY: false
+  D6_PAYLOAD_INTEGRITY: false
+  D7_RAG_MONITORING: false
+  D8_DATA_GOVERNANCE: true
+  D9_CROSS_ENVIRONMENT: false
+
+severity_floor: "HIGH"
+fail_on: "CRITICAL"
+
+controls:
+  QSAF-BA-001:
+    enabled: false
+  QSAF-RC-006:
+    enabled: false

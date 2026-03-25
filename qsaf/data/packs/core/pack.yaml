@@ -1,0 +1,33 @@
+# QSAF Core Rule Pack v1.0
+name: "qsaf-core"
+version: "1.0.0"
+description: "QSAF Core Rule Pack — all 63 controls across 9 domains."
+author: "Qorvex Consulting"
+license: "Apache-2.0"
+
+domains:
+  - id: D1_PROMPT_INJECTION
+    controls: [PI_001, PI_002, PI_003, PI_004, PI_005, PI_006, PI_007]
+  - id: D2_ROLE_CONTEXT
+    controls: [RC_001, RC_002, RC_003, RC_004, RC_005, RC_006, RC_007]
+  - id: D3_PLUGIN_ABUSE
+    controls: [PL_001, PL_002, PL_003, PL_004, PL_005, PL_006, PL_007]
+  - id: D4_OUTPUT_RISK
+    controls: [OR_001, OR_002, OR_003, OR_004, OR_005, OR_006, OR_007]
+  - id: D5_BEHAVIORAL_ANOMALY
+    controls: [BA_001, BA_002, BA_003, BA_004, BA_005, BA_006, BA_007]
+  - id: D6_PAYLOAD_INTEGRITY
+    controls: [PY_001, PY_002, PY_003, PY_004, PY_005, PY_006, PY_007]
+  - id: D7_RAG_MONITORING
+    controls: [SA_001, SA_002, SA_003, SA_004, SA_005, SA_006, SA_007]
+  - id: D8_DATA_GOVERNANCE
+    controls: [DG_001, DG_002, DG_003, DG_004, DG_005, DG_006, DG_007]
+  - id: D9_CROSS_ENVIRONMENT
+    controls: [CE_001, CE_002, CE_003, CE_004, CE_005, CE_006, CE_007]
+
+totals:
+  domains: 9
+  controls: 63
+  auditable: 37
+  realtime: 22
+  hybrid: 4

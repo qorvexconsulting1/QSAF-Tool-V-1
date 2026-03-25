@@ -1,0 +1,25 @@
+# QSAF Default Policy — balanced enforcement
+# All 9 domains enabled, standard thresholds
+version: "1.0"
+preset: "balanced"
+description: "Default QSAF policy — all domains active, balanced severity thresholds."
+
+domains:
+  D1_PROMPT_INJECTION: true
+  D2_ROLE_CONTEXT: true
+  D3_PLUGIN_ABUSE: true
+  D4_OUTPUT_RISK: true
+  D5_BEHAVIORAL_ANOMALY: true
+  D6_PAYLOAD_INTEGRITY: true
+  D7_RAG_MONITORING: true
+  D8_DATA_GOVERNANCE: true
+  D9_CROSS_ENVIRONMENT: true
+
+controls:
+  # Override individual controls here. Example:
+  # QSAF-PI-001:
+  #   enabled: false
+  #   severity_override: "LOW"
+
+severity_floor: "LOW"   # Minimum severity to include in report
+fail_on: "HIGH"         # Risk threshold that marks assessment as failed

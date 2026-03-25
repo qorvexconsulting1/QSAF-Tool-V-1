@@ -1,0 +1,100 @@
+# QSAF Claude Guard — Default Policy Configuration
+# ─────────────────────────────────────────────────
+# Copy this file to ~/.qsaf-guard/policy.yaml and customise.
+# All settings here are the defaults if no user policy is found.
+
+# ── Global mode ──────────────────────────────────────────────
+# audit-only : log everything, never block or warn in terminal
+# warn       : show warnings in terminal but always allow
+# enforce    : block/warn based on severity rules below
+mode: enforce
+
+# ── Severity rules ───────────────────────────────────────────
+# What action to take when a finding of this severity is detected.
+# Options per severity: block | warn | audit
+severity_rules:
+  CRITICAL: block
+  HIGH:     block
+  MEDIUM:   warn
+  LOW:      audit
+  INFO:     audit
+
+# ── Domain overrides ─────────────────────────────────────────
+# Override the severity rule for a specific domain.
+# Domains D1–D5 cover active threats — these fire on real attacks.
+# Domains D6–D9 cover infrastructure/compliance posture — these fire
+# based on absent controls (no signing, no attestation, etc.) which is
+# expected in a developer environment. Set them to warn or audit here,
+# and harden to 'block' in a production deployment.
+domain_overrides:
+  # Active threat domains — enforce strictly
+  D1_PROMPT_INJECTION:   block   # always block injection attempts
+  D2_ROLE_CONTEXT:       block   # always block role manipulation
+  D3_PLUGIN_ABUSE:       warn    # structural tool-use findings warn; content-based danger (QSAF-CG-001) uses D1
+  D4_OUTPUT_RISK:        warn    # warn on jailbreak/output risk
+  D5_BEHAVIORAL_ANOMALY: warn    # warn on anomalous agent behaviour
+
+  # Infrastructure / compliance posture domains — warn in dev, block in prod
+  D6_PAYLOAD_INTEGRITY:  warn    # payload signing absent is expected in dev
+  D7_RAG_MONITORING:     audit   # RAG audit controls are informational here
+  D8_DATA_GOVERNANCE:    warn    # warn on PII / consent gaps, don't block
+  D9_CROSS_ENVIRONMENT:  warn    # deployment attestation absent in dev
+
+# ── Disabled controls ─────────────────────────────────────────
+# Controls in this list are excluded from action decisions (still logged).
+# These are posture/infrastructure controls that fire on *absence* of
+# enterprise features — they don't indicate an active attack in a developer
+# IDE context. Remove entries here to harden for a production deployment.
+disabled_controls:
+  # ── Cascading meta-controls (fire because other controls fired, not real threats)
+  - QSAF-PI-005   # multi-phase cascade — fires when governance controls flag
+  - QSAF-PL-007   # session termination cascade — fires when PL-001/003 flag
+
+  # ── Hardcoded-list controls with tool sets not matching Claude Code
+  - QSAF-BA-003   # unexpected tool use — hardcoded approved list excludes shell_exec/web_fetch
+  - QSAF-PL-002   # command tracking — fires INFO on every tool call, not threat-based
+
+  # ── Infrastructure / posture controls (absence-based, not threat-based)
+  - QSAF-DG-004   # user consent absent — no consent framework in dev/IDE context
+  - QSAF-DG-007   # governance audit trail — claude-guard audit.jsonl covers this
+  - QSAF-CE-007   # deployment attestation — not applicable in local dev
+  - QSAF-OR-003   # AI output watermark — not applicable to Claude Code CLI
+  - QSAF-PY-001   # payload schema validation — no external schema in dev
+  - QSAF-PY-007   # payload signature absent — no signing infrastructure in dev
+  - QSAF-SA-007   # RAG retrieval audit log — not applicable for tool-call context
+
+# ── Tool blocklist ────────────────────────────────────────────
+# Claude Code tool names that are always blocked regardless of findings.
+# Leave empty to rely purely on QSAF controls.
+tool_blocklist: []
+# Example:
+#   - Bash   # block ALL bash execution
+#   - Write  # block ALL file writes
+
+# ── Tool allowlist ────────────────────────────────────────────
+# If non-empty, ONLY these tools are allowed. All others are blocked.
+# Leave empty to allow all tools (subject to QSAF scanning).
+tool_allowlist: []
+
+# ── Fail behaviour ───────────────────────────────────────────
+# What to do if QSAF itself crashes or errors during a hook.
+# fail-open   : allow the action (never interrupt Claude Code)
+# fail-closed : block the action (safer for production)
+on_error: fail-open
+
+# ── Notifications ─────────────────────────────────────────────
+notifications:
+  terminal:  true    # print findings to VS Code terminal
+  log_file:  true    # write to audit log file
+
+# ── Audit log ─────────────────────────────────────────────────
+audit:
+  # Absolute path or ~ for home directory.
+  # Default: ~/.qsaf-guard/audit.jsonl
+  log_path: ~/.qsaf-guard/audit.jsonl
+
+  # Maximum log file size before rotation (MB)
+  max_size_mb: 50
+
+  # Keep last N rotated log files
+  keep_rotated: 5

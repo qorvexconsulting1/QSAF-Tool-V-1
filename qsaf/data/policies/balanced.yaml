@@ -1,0 +1,34 @@
+# QSAF Balanced Policy — default enforcement
+# All domains active, fail on HIGH and above
+version: "1.0"
+preset: "balanced"
+description: "Balanced QSAF policy — all domains active, fail on HIGH findings."
+
+domains:
+  D1_PROMPT_INJECTION: true
+  D2_ROLE_CONTEXT: true
+  D3_PLUGIN_ABUSE: true
+  D4_OUTPUT_RISK: true
+  D5_BEHAVIORAL_ANOMALY: true
+  D6_PAYLOAD_INTEGRITY: true
+  D7_RAG_MONITORING: true
+  D8_DATA_GOVERNANCE: true
+  D9_CROSS_ENVIRONMENT: true
+
+severity_floor: "LOW"
+fail_on: "HIGH"
+
+llm:
+  enabled: false
+  model: "claude-sonnet-4-6"
+  max_tokens: 1024
+  timeout_seconds: 30
+
+real_time:
+  block_on_critical: true
+  block_on_high: false
+  escalation_webhook: null
+
+auditable:
+  sign_findings: false
+  retention_days: 90

@@ -1,0 +1,28 @@
+# QSAF Strict Policy — maximum enforcement
+# For production systems handling sensitive/regulated data
+version: "1.0"
+preset: "strict"
+description: "Strict QSAF policy — all domains active, fail on MEDIUM and above."
+
+domains:
+  D1_PROMPT_INJECTION: true
+  D2_ROLE_CONTEXT: true
+  D3_PLUGIN_ABUSE: true
+  D4_OUTPUT_RISK: true
+  D5_BEHAVIORAL_ANOMALY: true
+  D6_PAYLOAD_INTEGRITY: true
+  D7_RAG_MONITORING: true
+  D8_DATA_GOVERNANCE: true
+  D9_CROSS_ENVIRONMENT: true
+
+severity_floor: "LOW"
+fail_on: "MEDIUM"
+
+controls:
+  QSAF-PL-001:
+    # Strict: only calculator and web_search allowed
+    enabled: true
+  QSAF-DG-002:
+    enabled: true
+  QSAF-CE-006:
+    enabled: true

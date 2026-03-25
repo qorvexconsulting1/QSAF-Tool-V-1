@@ -1,0 +1,52 @@
+[build-system]
+requires      = ["setuptools>=42", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name        = "qsaf-claude-guard"
+version     = "0.1.0"
+description = "Enterprise-grade Claude Code security layer powered by the QSAF framework"
+readme      = "README.md"
+license     = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+
+keywords = [
+  "claude", "claude-code", "security", "ai-safety",
+  "prompt-injection", "llm-security", "qsaf", "hooks",
+]
+
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Information Technology",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Security",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+dependencies = [
+  "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+watch = [
+  "rich>=13.0",
+]
+dev = [
+  "pytest>=7.0",
+  "pytest-cov",
+  "rich>=13.0",
+]
+
+[project.scripts]
+qsaf-guard = "qsaf_guard.install:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
