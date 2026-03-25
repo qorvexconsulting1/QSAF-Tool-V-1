@@ -1,6 +1,6 @@
-# QSAF Control Book
+# QSAF
 
-**QSAF: Qorvex Security AI Framework** — enforcement engine for monitoring and protecting LLM-based applications.
+**Qorvex Security AI Framework** — 63-control enforcement engine for monitoring and protecting LLM-based applications.
 
 [![Tests](https://github.com/qorvex/qsaf-control-book/actions/workflows/tests.yml/badge.svg)](https://github.com/qorvex/qsaf-control-book/actions)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
