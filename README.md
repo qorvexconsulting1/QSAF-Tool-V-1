@@ -57,12 +57,15 @@ make test-cov    # full coverage report
 make lint        # ruff + mypy
 ```
 
-## Authors
+## Maintainers
 
-- **Hammad Atta** — hatta@qorvexconsulting.com
-- Dr. Yasir Mehmood, Dr. Zeeshan Baig, Dr. Muhammad Aatif, Dr. Muhammad Aziz ul haq, Kamal Noor
+**Hammad Atta** — [hatta@qorvexconsulting.com](mailto:hatta@qorvexconsulting.com)
+[Qorvex Consulting](https://qorvexconsulting.com)
 
-**Qorvex Consulting** — www.qorvexconsulting.com
+## Contributors
+
+Dr. Yasir Mehmood, Dr. Zeeshan Baig, Dr. Muhammad Aatif,
+Dr. Muhammad Aziz ul haq, Kamal Noor
 
 ## License
 

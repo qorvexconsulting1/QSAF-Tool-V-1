@@ -14,6 +14,9 @@ license = { text = "Apache-2.0" }
 authors = [
     { name = "Hammad Atta", email = "hatta@qorvexconsulting.com" },
 ]
+maintainers = [
+    { name = "Hammad Atta", email = "hatta@qorvexconsulting.com" },
+]
 keywords = ["ai-security", "llm", "prompt-injection", "qsaf", "qorvex"]
 classifiers = [
     "Development Status :: 4 - Beta",
